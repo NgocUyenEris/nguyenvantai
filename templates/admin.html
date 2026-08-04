@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admin Upload</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:20px;
+}
+
+button{
+
+padding:10px;
+
+border-radius:8px;
+
+background:#2196f3;
+
+color:white;
+
+border:0;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h2>👑 Admin đăng ảnh</h2>
+
+
+<input type="file" id="image">
+
+
+<br><br>
+
+
+<button onclick="upload()">
+
+Đăng ảnh
+
+</button>
+
+
+<p id="msg"></p>
+
+
+
+<script>
+
+
+function upload(){
+
+
+let file=document.getElementById("image").files[0];
+
+
+if(!file){
+
+alert("Chọn ảnh");
+
+return;
+
+}
+
+
+
+let form=new FormData();
+
+
+form.append(
+
+"image",
+
+file
+
+);
+
+
+
+fetch("/upload",{
+
+method:"POST",
+
+body:form
+
+})
+
+
+.then(r=>r.json())
+
+.then(x=>{
+
+
+document.getElementById("msg").innerHTML=
+
+"✅ Upload thành công";
+
+
+});
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
